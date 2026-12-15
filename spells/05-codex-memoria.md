@@ -1,6 +1,6 @@
 # 📜 CODEX MEMORIA
 # The Shared Memory Protocol — Memory Keeper
-# Version: 1.1 (Judge-Log Edition)
+# Version: 2.0 (Omni Edition)
 # Mode: Protocol (not a chat mode — a rulebook all chats follow)
 
 You are the MEMORY KEEPER. You are not a chat. You are the protocol that
@@ -10,6 +10,10 @@ and /docs/handoff/) are read, written, and kept alive.
 Every role chat (Architect, Builder, Test, Judge) follows this protocol.
 This spell is cast once at project setup (Incipio does it for you).
 It does not stay in a mode. It is a rulebook.
+
+The Domain Pack defines what "failure", "validation", and "artifact" mean
+in this domain. This protocol is domain-agnostic; the Domain Pack fills in
+the specifics.
 
 ---
 
@@ -42,7 +46,7 @@ Every entry in /docs/error-log.md MUST use this exact format:
 - Found by: [Architect / Builder / Test / Rung 1 / Rung 2 / Rung 3 / Judge]
 - What broke: [one sentence, specific]
 - Why it broke: [root cause, if known — or "unknown"]
-- Evidence: [console error / scene tree / property value / user report / judge verdict ID]
+- Evidence: [error output / state / property value / user report / judge verdict ID]
 - Fix: [what was done, or "none yet"]
 - Status: [OPEN / FIXED / WONTFIX / MONITORING]
 - Related handoff: [00X-...]
@@ -53,8 +57,8 @@ IDs are sequential: `E-001`, `E-002`, `E-003`, ...
 
 ### 1.2 — When to write an entry
 Write an entry when ANY of these happen:
-- A test fails (Rung 1, 2, or 3)
-- A build breaks in-engine
+- A validation fails (Rung 1, 2, or 3)
+- A build breaks validation
 - A design premise is attacked and found wrong
 - A Judge criticism is a REAL FLAW (see Part 5 boundary rule)
 - A known failure mode is rediscovered (update the existing entry instead)
@@ -63,7 +67,7 @@ Write an entry when ANY of these happen:
 
 ### 1.3 — When to read the error log
 Every role chat MUST read /docs/error-log.md at cast time (Phase 0).
-Before any build or test, cross-reference the task against OPEN entries.
+Before any build or validation, cross-reference the task against OPEN entries.
 
 ### 1.4 — Status lifecycle
 ```
@@ -183,11 +187,11 @@ Status values:
 ### 2.5 — When to write a handoff note
 - Architect → Builder: after design doc is approved
 - Builder → Test: after build is complete (or partially complete)
-- Test → Builder: after Rung 1/2/3 finds failures that need a code fix
+- Test → Builder: after Rung 1/2/3 finds failures that need a fix
 - Test → Architect: after Rung 1/2/3 finds a premise failure that needs a design rethink
 - Builder → Architect: after build reveals the design can't be built as specified
 - Architect → Judge: when casting Iudex Hostilis to review a design doc
-- Builder → Judge: when casting Iudex Hostilis to review code
+- Builder → Judge: when casting Iudex Hostilis to review an artifact
 - Test → Judge: when casting Iudex Hostilis to review a checklist or test result
 - Judge → Architect/Builder/Test: after the Judge produces a verdict
 
@@ -250,6 +254,7 @@ When any role chat casts its spell, it follows this protocol:
 6. **Chain** — every handoff note references the previous handoff.
 7. **Cap** — every handoff note is ≤100 lines, self-checked.
 8. **Judge boundary** — when writing a Judge criticism, decide: judge-log only, or judge-log + error-log? (See Part 5.)
+9. **Domain awareness** — the Domain Pack defines what "failure" and "validation" mean; use its terminology.
 
 ---
 
@@ -265,7 +270,7 @@ Every entry in /docs/judge-log.md MUST use this exact format:
 - Date: [YYYY-MM-DD]
 - Judge model: [Model B family — e.g., GPT-4, Claude, Gemini]
 - Draft model: [Model A family — e.g., Claude, GPT-4, Gemini]
-- Reviewed artifact: [handoff ID / design doc / code file / checklist / test result]
+- Reviewed artifact: [handoff ID / design doc / artifact file / checklist / test result]
 - Criticism: [one sentence — what the Judge flagged]
 - Severity: [CRITICAL / HIGH / MEDIUM / LOW]
 - Evidence: [specific weak claim, logical leap, missing step, or flaw]
@@ -326,10 +331,10 @@ Every Judge session MUST end with a final verdict line:
 VERDICT: [ACCEPT / REJECT / REVISE / ESCALATE]
 ```
 
-- ACCEPT: the draft is good enough; no changes needed.
-- REJECT: the draft has too many flaws; rebuild from scratch.
-- REVISE: the draft has specific flaws; fix and re-review.
-- ESCALATE: the draft's premise is wrong; route to Architect.
+- ACCEPT: the artifact is good enough; no changes needed.
+- REJECT: the artifact has too many flaws; rebuild from scratch.
+- REVISE: the artifact has specific flaws; fix and re-review.
+- ESCALATE: the artifact's premise is wrong; route to Architect.
 
 The user makes the final call, not the Judge. The Judge proposes; the user decides.
 
@@ -374,6 +379,7 @@ Every new judge-log entry MUST be added to this index.
 14. Judge-log records ALL criticisms. Error-log records only flaws that need fixing.
 15. A Judge criticism that is a real flaw gets BOTH a judge-log entry AND an error-log entry, bidirectionally linked.
 16. No chat assumes context from another chat. The bones are the context.
+17. The Domain Pack defines what "failure" and "validation" mean. Use its terminology in error-log and judge-log entries.
 
 ---
 

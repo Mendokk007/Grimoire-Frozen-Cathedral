@@ -4,6 +4,51 @@ All notable changes to the Grimoire.
 
 ---
 
+## [v2.0] — 2026-01-20 — Omni Edition
+
+### Added
+- **5 Domain Packs** in `domain-packs/`:
+  - `game-dev.md` — Game Development
+  - `content-creation.md` — Content Creation
+  - `data-analysis.md` — Data Analysis
+  - `business-strategy.md` — Business Strategy
+  - `research.md` — Research
+- **Domain Pack format**: Markdown + YAML frontmatter (role titles, placeholders,
+  MCP requirement)
+- **Domain role titles**: each spell now uses the Domain Pack's role title
+  (e.g., "System Architect" in game-dev, "Content Producer" in content-creation)
+- **Domain validation criteria**: each Domain Pack defines binary `[AUTO]` /
+  `[MCP]` / `[USER]` checklist items
+
+### Changed
+- **All 6 spells parameterized**:
+  - `{ENGINE}` → `{DOMAIN_CONTEXT}`
+  - `{TEST_CMD}` → `{VALIDATION_CMD}`
+  - `{MCP_SERVER}` → `{MCP_TOOLS}`
+  - Added `{DOMAIN_PACK}` placeholder
+- **All 6 spells read the Domain Pack first** (Phase 0.2)
+- **Incipio: Fluzel Cardeneia** → v2.0 (Omni Edition)
+- **Architectus Primus** → v2.0 (Omni Edition)
+- **Aedificator** → v2.0 (Omni Edition)
+- **Trifecta Exterminatus** → v2.2 (Omni Edition)
+- **Codex Memoria** → v2.0 (Omni Edition)
+- **Iudex Hostilis** → v2.0 (Omni Edition)
+- **Terminology**: "game code" → "artifact", "in-engine" → "validation",
+  "console error" → "error output"
+- **MCP is now conditional**: required only if the Domain Pack says so.
+  If not required, Trifecta Exterminatus falls back to `[AUTO]` + `[USER]`
+  checklist items.
+
+### Unchanged
+- Core 3-Rung Ladder logic (Rung 1 → 2 → 3)
+- Handoff note structure (≤100 lines, self-checked)
+- Error log + judge log append-only protocol
+- Model family rule (Judge must be different family)
+- Two-way / one-way door rule
+- Hard Rules (each spell now has one extra: "always read Domain Pack first")
+
+---
+
 ## [v1.1] — 2026-01-19 — Judge-Aware Edition
 
 ### Added
