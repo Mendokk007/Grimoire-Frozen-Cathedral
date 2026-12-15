@@ -1,6 +1,6 @@
 # 📖 THE GRIMOIRE — FROZEN CATHEDRAL
 
-A spellbook for solo builders with AI assistance.
+A spellbook for Orchestrators with AI assistance.
 Six spells. Four role chats. One shared memory protocol. Five domain packs.
 
 **Works for any domain:** game development, content creation, data analysis,
